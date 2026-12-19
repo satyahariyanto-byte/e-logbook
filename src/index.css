@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-hospital-50: #f0f9f3;
+  --color-hospital-100: #dcf2e3;
+  --color-hospital-200: #bbe5ca;
+  --color-hospital-600: #1b8146;
+  --color-hospital-700: #146637;
+  --color-hospital-800: #12512e;
+  --color-hospital-900: #104226;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exact spreadsheet borders for the PDF/Print Logbook replica */
+.pdf-sheet {
+  font-family: "Arial", "Helvetica", sans-serif;
+  color: #111827;
+  background: #ffffff;
+}
+
+.pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5px;
+  line-height: 1.25;
+}
+
+.pdf-table th,
+.pdf-table td {
+  border: 0.75px solid #1f2937;
+  padding: 2px 3px;
+  vertical-align: middle;
+}
+
+.pdf-table thead th {
+  background-color: #f8fafc;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pdf-subheader-row td {
+  background-color: #e5e7eb;
+  font-weight: 700;
+  font-size: 8px;
+}
+
+.pdf-inactive-cell {
+  background-color: #f87171 !important;
+}
+
+/* Print Stylesheet: A4 Landscape matching LOGBOOK_2023.xlsx_0d803362.pdf */
+@page {
+  size: A4 portrait;
+  margin: 8mm 7mm 9mm 7mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .pdf-table {
+    font-size: 7px !important;
+    page-break-inside: auto;
+  }
+
+  .pdf-table thead {
+    display: table-header-group;
+  }
+
+  .pdf-table tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .pdf-table th,
+  .pdf-table td {
+    border: 0.5pt solid #000000 !important;
+    padding: 1.5pt 2pt !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .pdf-inactive-cell {
+    background-color: #f87171 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pdf-subheader-row td {
+    background-color: #e5e7eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pdf-note-box {
+    border: 0.5pt solid #000000 !important;
+    margin-top: 4pt;
+    page-break-inside: avoid;
+  }
+}

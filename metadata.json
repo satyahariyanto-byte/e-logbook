@@ -1,0 +1,6 @@
+{
+  "name": "E-Logbook Keperawatan PK Gadar",
+  "description": "Prototipe aplikasi e-logbook keperawatan dengan sistem role (Perawat, PJ Shift, Kaper, PP), validasi Supervisi/Peer/Mandiri, edit master kompetensi, dashboard interaktif, dan ekspor laporan PDF sesuai format standar PK Gadar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
